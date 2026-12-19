@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- `rmcp` 3.16.0, from 3.10.0. Protocol revisions are unchanged: 2026-07-28 through `server/discover`, and 2024-11-05 to 2025-11-25 through `initialize`. The releases harden the server: stdio framing survives dropped writes and releases buffers after large messages, results on 2026-07-28 carry `resultType`, tool calls with `null` parameter fields are rejected, legacy peers no longer receive non-object tool output, and request and response payloads are logged at TRACE rather than DEBUG. DEBUG can still quote an unparsable message, so it remains sensitive. `rmcp` now pins `rmcp-macros` to its own version. The `initialize` and `tools/list` output is identical to 3.10.0.
+- Dependencies refreshed to their latest compatible releases, including `tokio` 1.54.2, `rustls` 0.23.49, `hyper` 1.13.1, `serde_json` 1.0.157, and `serde_with` 3.25.0. `ring` is no longer in the dependency tree.
+
 ## [0.6.2] - 2026-11-13
 
 ### Changed
